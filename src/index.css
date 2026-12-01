@@ -1,0 +1,99 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', 'Noto Sans JP', 'Hiragino Sans', 'Yu Gothic UI', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --color-brand-50: #f5f3ff;
+  --color-brand-100: #ede9fe;
+  --color-brand-300: #c4b5fd;
+  --color-brand-400: #a78bfa;
+  --color-brand-500: #8b5cf6;
+  --color-brand-600: #7c3aed;
+  --color-brand-700: #6d28d9;
+  --color-accent-500: #ec4899;
+}
+
+:root {
+  color-scheme: light;
+  --board-line: #cbd5e1;
+  --board-rung: #94a3b8;
+  --board-bg: rgb(255 255 255 / 0.55);
+}
+
+.dark {
+  color-scheme: dark;
+  --board-line: #3f3f5a;
+  --board-rung: #5b5b7d;
+  --board-bg: rgb(20 20 35 / 0.5);
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  @apply bg-slate-50 text-slate-900 antialiased dark:bg-[#0b0b14] dark:text-slate-100;
+  font-feature-settings: 'palt';
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Soft ambient gradient backdrop */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 10% -10%, rgb(139 92 246 / 0.18), transparent 60%),
+    radial-gradient(50rem 35rem at 110% 10%, rgb(236 72 153 / 0.14), transparent 60%),
+    radial-gradient(40rem 30rem at 50% 120%, rgb(56 189 248 / 0.12), transparent 60%);
+}
+
+@utility glass {
+  @apply border border-white/60 bg-white/70 shadow-[0_8px_30px_rgb(15_23_42/0.06)] backdrop-blur-xl dark:border-white/10 dark:bg-white/[0.04] dark:shadow-[0_8px_30px_rgb(0_0_0/0.35)];
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition select-none
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500
+    disabled:cursor-not-allowed disabled:opacity-45;
+}
+@utility btn-primary {
+  @apply btn bg-gradient-to-r from-brand-600 to-accent-500 text-white shadow-lg shadow-brand-600/25 hover:brightness-110 active:brightness-95;
+}
+@utility btn-ghost {
+  @apply btn text-slate-700 hover:bg-slate-900/5 dark:text-slate-200 dark:hover:bg-white/10;
+}
+@utility btn-soft {
+  @apply btn bg-slate-900/5 text-slate-800 hover:bg-slate-900/10 dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15;
+}
+@utility icon-btn {
+  @apply inline-flex size-9 items-center justify-center rounded-xl text-slate-600 transition hover:bg-slate-900/5 hover:text-slate-900
+    focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500
+    disabled:cursor-not-allowed disabled:opacity-40 dark:text-slate-300 dark:hover:bg-white/10 dark:hover:text-white;
+}
+@utility input {
+  @apply w-full rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm text-slate-900 transition placeholder:text-slate-400
+    focus:border-brand-400 focus:outline-none focus:ring-4 focus:ring-brand-500/15
+    disabled:opacity-60 dark:border-white/10 dark:bg-white/5 dark:text-slate-100 dark:placeholder:text-slate-500;
+}
+@utility field-label {
+  @apply text-xs font-semibold tracking-wide text-slate-500 uppercase dark:text-slate-400;
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(148 163 184 / 0.5) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
